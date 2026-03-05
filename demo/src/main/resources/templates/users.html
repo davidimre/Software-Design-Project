@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Users - Tennis Tournament</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+          crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light gray background */
+            color: #343a40; /* Dark gray text */
+        }
+        .navbar {
+            background-color: #28a745; /* Tennis green */
+        }
+        .container {
+            margin-top: 20px;
+        }
+        .table th, .table td {
+            border-color: #28a745; /* Tennis green border */
+        }
+        .table-dark th {
+            background-color: #28a745; /* Tennis green header background */
+            color: #fff; /* White text */
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Tennis Tournament - Registered Users</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" th:href="@{/register}" style="color: #28a745;">Register</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" th:href="@{/logout}" style="color: #dc3545;">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div class="row">
+        <h1>Registered Users</h1>
+    </div>
+    <table class="table table-striped table-bordered table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user: ${users}">
+            <td th:text="${user.firstName}"></td>
+            <td th:text="${user.lastName}"></td>
+            <td th:text="${user.email}"></td>
+            <td>
+                <button class="btn btn-success accept-btn">Accept</button>
+                <button class="btn btn-danger reject-btn">Reject</button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // Add click event listener to accept buttons with confirmation
+    document.querySelectorAll('.accept-btn').forEach(function(button) {
+        button.addEventListener('click', function() {
+            if (confirm('Are you sure you want to accept this user?')) {
+                // Remove the user from the table
+                //var row = this.closest('tr');
+                //row.remove();
+                console.log('User accepted successfully');
+            }
+        });
+    });
+
+    // Add click event listener to reject buttons with confirmation
+    document.querySelectorAll('.reject-btn').forEach(function(button) {
+        button.addEventListener('click', function() {
+            if (confirm('Are you sure you want to reject this user?')) {
+                // Remove the user from the table
+                var row = this.closest('tr');
+                row.remove();
+                console.log('User rejected and removed successfully');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
